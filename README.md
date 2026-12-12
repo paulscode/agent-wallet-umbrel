@@ -1,7 +1,7 @@
 # Agent Wallet Community App Store
 
 An [Umbrel](https://umbrel.com) community app store for
-[Agent Wallet](https://github.com/paulscode/agent-wallet) — a self-custodial
+[Agent Wallet](https://github.com/paulscode/agent-wallet): a self-custodial
 Bitcoin & Lightning wallet with an automation API for AI agents.
 
 ## Apps in this store
@@ -20,7 +20,7 @@ BOLT 12 onion-message gateway and an optional, experimental Anonymize feature.
 > keys like cash.
 
 The wallet bundles its own PostgreSQL, Redis, and Tor (supervised by s6-overlay)
-in a single container — the same image contract as the StartOS package.
+in a single container, the same image contract as the StartOS package.
 
 ## Requirements
 
@@ -53,7 +53,7 @@ in a single container — the same image contract as the StartOS package.
   **Show default credentials** (or it's offered the first time you open the app).
   That value is your login.
 - Open Agent Wallet from your Umbrel home screen and sign in with it.
-- The wallet drives **your** LND node — back up your Umbrel and your LND seed.
+- The wallet drives **your** LND node, so back up your Umbrel and your LND seed.
 
 ### Advanced configuration
 
@@ -75,7 +75,7 @@ values (BOLT 12 on, Anonymize off). To change them, edit the `environment:` bloc
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
 ## Notes
 
