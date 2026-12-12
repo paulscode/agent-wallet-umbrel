@@ -13,8 +13,7 @@ A self-custodial Bitcoin and Lightning wallet that connects to your Umbrel's
 for AI agents to initiate payments within configured limits. It uses your
 installed Electrum indexer (Electrs **or** Fulcrum) for on-chain lookups, and an
 optional Mempool explorer for fee estimates and links. It also includes a
-BOLT 12 onion-message gateway and an optional, experimental Anonymize feature
-(with an optional Liquid hop).
+BOLT 12 onion-message gateway and an optional, experimental Anonymize feature.
 
 > ⚠️ Anyone holding the dashboard password or an issued API key can spend from
 > the connected LND node up to its limits. Treat the dashboard password and API
@@ -29,8 +28,8 @@ in a single container — the same image contract as the StartOS package.
 - **Lightning Node (LND)** — required; Agent Wallet connects to it over REST.
 - **Electrs** — required (the on-chain indexer). **Fulcrum** also works: it
   re-exports the same connection variables, so either indexer satisfies the app.
-- **Mempool** — optional. If the official **Mempool** app or the **Mempool
-  BIP-110** app is installed, Agent Wallet uses it for fee estimates **and** for
+- **Mempool** — optional. If the official **Mempool** app is installed, Agent
+  Wallet uses it for fee estimates **and** for
   the dashboard's explorer links (your LAN Mempool at `http://<device>.local`);
   otherwise it falls back to the public mempool.space API and explorer.
 
@@ -59,16 +58,13 @@ in a single container — the same image contract as the StartOS package.
 ### Advanced configuration
 
 Umbrel has no per-app settings form, so feature toggles default to sensible
-values (BOLT 12 on, Braiins deposits on, Anonymize off, Liquid off). To change
-them, edit the `environment:` block of the `web` service in this app's
+values (BOLT 12 on, Anonymize off). To change them, edit the `environment:` block of the `web` service in this app's
 `docker-compose.yml` and restart the app:
 
 | Variable | Default | Effect |
 |----------|---------|--------|
 | `AGENT_WALLET_BOLT12` | `true` | BOLT 12 onion-message gateway |
-| `AGENT_WALLET_BRAIINS_DEPOSIT` | `true` | Braiins deposit tab |
 | `AGENT_WALLET_ANONYMIZE` | `false` | Experimental Anonymize feature (needs Tor; bundled) |
-| `AGENT_WALLET_LIQUID` | `false` | Liquid hop for Anonymize (needs the Electrs Liquid app) |
 | `AGENT_WALLET_LOG_LEVEL` | `INFO` | `ERROR` / `WARN` / `INFO` / `DEBUG` / `TRACE` |
 
 ## Support

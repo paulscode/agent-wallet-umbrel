@@ -32,15 +32,9 @@ services:
       #    empty -> public mempool.space) ──
       AGENT_WALLET_MEMPOOL_API: ${APP_AGENT_WALLET_MEMPOOL_API:-}
       AGENT_WALLET_MEMPOOL_EXPLORER: ${APP_AGENT_WALLET_MEMPOOL_EXPLORER:-}
-      # ── Optional Liquid backend (Electrs Liquid app), used only when both
-      #    Anonymize and Liquid are enabled below ──
-      APP_ELECTRS_LIQUID_ELECTRS_NODE_IP: ${APP_ELECTRS_LIQUID_ELECTRS_NODE_IP:-}
-      APP_ELECTRS_LIQUID_ELECTRS_NODE_PORT: ${APP_ELECTRS_LIQUID_ELECTRS_NODE_PORT:-}
       # ── Feature toggles (Umbrel has no settings form; edit + restart to change) ──
       AGENT_WALLET_BOLT12: "true"
-      AGENT_WALLET_BRAIINS_DEPOSIT: "true"
       AGENT_WALLET_ANONYMIZE: "false"
-      AGENT_WALLET_LIQUID: "false"
       AGENT_WALLET_LOG_LEVEL: "INFO"
     networks:
       default:

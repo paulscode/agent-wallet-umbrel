@@ -13,8 +13,7 @@ description: >-
   It uses your installed Electrum indexer (Electrs or Fulcrum) for on-chain
   lookups, and an optional Mempool explorer for fee estimates and links (falling
   back to the public mempool.space API when none is installed). It also bundles a
-  BOLT 12 onion-message gateway and an optional, experimental Anonymize feature
-  with an optional Liquid hop.
+  BOLT 12 onion-message gateway and an optional, experimental Anonymize feature.
 
 
   The wallet runs its own PostgreSQL, Redis, and Tor inside one container — the
@@ -38,16 +37,16 @@ description: >-
   - Electrs — required (the on-chain indexer). Fulcrum also works: it re-exports
     the same connection variables, so either indexer satisfies the app.
 
-  - Mempool — optional (official Mempool or Mempool BIP-110); used for fee
-    estimates when present, otherwise the public mempool.space API is used.
+  - Mempool — optional (the official Mempool); used for fee estimates when
+    present, otherwise the public mempool.space API is used.
 
 
   ⚙️ CONFIGURATION
 
 
-  Feature toggles default to sensible values (BOLT 12 on, Braiins deposits on,
-  Anonymize off, Liquid off). To change them, edit the environment block of the
-  app's docker-compose.yml. See the store README for details.
+  Feature toggles default to sensible values (BOLT 12 on, Anonymize off). To
+  change them, edit the environment block of the app's docker-compose.yml. See
+  the store README for details.
 
 
   For more information: https://github.com/paulscode/agent-wallet
